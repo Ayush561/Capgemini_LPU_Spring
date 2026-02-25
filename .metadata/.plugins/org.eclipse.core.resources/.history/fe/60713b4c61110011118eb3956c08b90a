@@ -1,0 +1,28 @@
+package com.SpringHibernate.Main;
+
+import javax.annotation.PostConstruct;
+import javax.annotation.PreDestroy;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class JPAUtil {
+	
+	@PostConstruct   //If you want to to run this method at the time of Bean Creation we will use @PostConstruct annotation
+	public void display() {
+		System.out.println("Display");
+	}
+	
+	@PostConstruct   //This will run when we create ioc in the main.
+	public void print() {
+		System.out.println("Print");
+	}
+	
+	//Both Display and print will run when we create the ioc in main and run the program
+	
+	@PreDestroy
+	public void destroy() {
+		System.out.println("Destroy after connection is close");
+	}
+
+}

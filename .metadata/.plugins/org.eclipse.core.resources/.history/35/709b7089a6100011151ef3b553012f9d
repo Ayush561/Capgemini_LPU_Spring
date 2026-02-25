@@ -1,0 +1,28 @@
+package Annotation_Configuration;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class Person {
+	
+	//Dependency Injection
+	@Autowired  //Without this if we try to access mobile it will give null as we didn't initialize the mobile variable but if we use 'Autowired' annotation it Spring will inject the dependency
+	private Mobile mobile;  //null , reference
+	
+	
+	public Mobile getMobile() {
+		return mobile;
+	}
+
+
+	public void setMobile(Mobile mobile) {
+		this.mobile = mobile;
+	}
+
+
+	public void getMessage() {
+		System.out.println("Hi from Person class");
+	}
+
+}

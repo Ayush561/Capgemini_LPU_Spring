@@ -1,0 +1,18 @@
+package Dependency_Injection_ArrayList;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.*;
+
+@Configuration
+@ComponentScan(basePackages = "Dependency_Injection_ArrayList")
+public class AnnotationConfiguration {
+
+	@Bean
+	public List<String> getList(){
+		return new ArrayList<String>();
+		
+	}
+}

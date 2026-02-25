@@ -1,0 +1,36 @@
+package com.SpringHibernate.DAO;
+
+import javax.persistence.EntityManager;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
+
+import Basic_of_Spring.Employee;
+
+@Repository
+public class EmployeeDAO {
+	
+	@Autowired
+	EntityManager entityManager;
+	
+	
+	public void insert(Employee e) {
+		entityManager.getTransaction().begin();
+		Employee employee=findById(e.getId());
+		if(employee==null) {
+			entityManager.persist(e);	
+		}
+		else {
+			System.out.println("Data Exist");
+		}
+		
+		entityManager.getTransaction().commit();
+	}
+
+	
+	public Employee findById(int id) {
+		return entityManager.find(Employee.class, id);	
+	}
+	
+}

@@ -1,0 +1,11 @@
+package Annotation_Configuration;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Person {
+	public void getMessage() {
+		System.out.println("Hi from Person class");
+	}
+
+}

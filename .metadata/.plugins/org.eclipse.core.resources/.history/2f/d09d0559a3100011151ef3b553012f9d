@@ -1,0 +1,13 @@
+package Annotation_Configuration;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class MAin {
+	public static void main(String[] args) {
+		ApplicationContext ioc = new AnnotationConfigApplicationContext(AnnotationConfiguration.class);
+		Person person=ioc.getBean(Person.class);
+		person.getMessage();
+	}
+
+}

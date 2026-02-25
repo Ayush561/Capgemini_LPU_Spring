@@ -1,0 +1,25 @@
+package Annotation_Configuration;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class Person {
+	
+	private Mobile mobile;  //null , reference
+	
+	
+	public Mobile getMobile() {
+		return mobile;
+	}
+
+
+	public void setMobile(Mobile mobile) {
+		this.mobile = mobile;
+	}
+
+
+	public void getMessage() {
+		System.out.println("Hi from Person class");
+	}
+
+}

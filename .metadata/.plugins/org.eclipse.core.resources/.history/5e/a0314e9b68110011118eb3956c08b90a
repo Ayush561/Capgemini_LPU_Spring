@@ -1,0 +1,5 @@
+package com.SpringHibernate.DAO;
+
+public class EmployeeDAO_Using_JPAUtil {
+
+}
